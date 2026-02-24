@@ -13,7 +13,6 @@ class SpaceStation(BaseModel):
     notes: str = Field(str, max_length=200)
 
     def display(self) -> None:
-        print('Valid station created: ')
         print(f"ID: {self.station_id}")
         print(f"Name: {self.name}")
         print(f"Crew: {self.crew_size} people")
@@ -24,6 +23,9 @@ class SpaceStation(BaseModel):
 
 
 def main() -> None:
+    print('Space Station Data Validation')
+    print('========================================')
+    print('Valid station created:')
     station: SpaceStation = SpaceStation(
         station_id="ISS001",
         name="International Space Station",
@@ -34,10 +36,10 @@ def main() -> None:
         is_operational=True,
         notes="All systems nominal."
     )
-
     station.display()
 
-    print('\nTry to create a station with invalid crew size (42):')
+    print('\n========================================')
+    print('Expected validation error:')
     try:
         invalid_station = SpaceStation(
             station_id="ISS002",
@@ -51,8 +53,9 @@ def main() -> None:
         )
         invalid_station.display()
     except ValidationError as e:
+        print('\nValidations errors:')
         for error in e.errors():
-            print(f"Error: {error['loc'][0]} - {error['msg']}")
+            print(f" - {error['loc'][0]}: {error['msg']}")
 
 
 if __name__ == '__main__':
